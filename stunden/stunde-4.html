@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 4: Ableitungsfunktion | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 4 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>📈 Stunde 4: Ableitungsfunktion</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Von f'(x₀) zu f'(x)</p>
+            <p style="color: var(--text-secondary);">⏱️ Zeitrahmen: 40-50 Minuten</p>
+        </header>
+
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <ul class="checklist">
+                <li><input type="checkbox" id="goal_0"><label for="goal_0">Unterschied zwischen f'(x₀) und f'(x) verstehen</label></li>
+                <li><input type="checkbox" id="goal_1"><label for="goal_1">Ableitungsfunktionen mit h-Methode herleiten</label></li>
+                <li><input type="checkbox" id="goal_2"><label for="goal_2">Die Potenzregel entdecken und anwenden</label></li>
+                <li><input type="checkbox" id="goal_3"><label for="goal_3">Graphen von f und f' zuordnen können</label></li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>🔍 TEIL 1: Von einer Stelle zu allen Stellen (15 Min.)</h2>
+            
+            <h3>Was haben wir bisher gemacht?</h3>
+            <div class="example-box">
+                <p><strong>Bisher:</strong> Ableitung an EINER konkreten Stelle x₀</p>
+                <p>Beispiel: f'(3) = 6 für f(x) = x²</p>
+                
+                <p><strong>Neu:</strong> Ableitung an ALLEN Stellen gleichzeitig → Ableitungsfunktion f'(x)</p>
+            </div>
+            
+            <h3>Beispiel: f(x) = x² → f'(x) = ?</h3>
+            <div class="example-box">
+                <p><strong>Erinnerung an die Ergebnisse:</strong></p>
+                <table>
+                    <tr><th>x₀</th><th>f'(x₀)</th></tr>
+                    <tr><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>2</td></tr>
+                    <tr><td>2</td><td>4</td></tr>
+                    <tr><td>3</td><td>6</td></tr>
+                    <tr><td>4</td><td>8</td></tr>
+                    <tr><td>5</td><td>10</td></tr>
+                </table>
+                
+                <p><strong>Beobachtung:</strong> f'(x₀) = 2·x₀ !</p>
+                <p><strong>Vermutung:</strong> f'(x) = 2x</p>
+            </div>
+            
+            <h3>Herleitung mit allgemeinem x</h3>
+            <div class="formula-box">
+                <p><strong>Gegeben:</strong> f(x) = x²</p>
+                <p><strong>Gesucht:</strong> f'(x)</p>
+                
+                <p><strong>h-Methode mit x statt x₀:</strong></p>
+                <p>[(x+h)² - x²] / h</p>
+                <p>= [x² + 2xh + h² - x²] / h</p>
+                <p>= [2xh + h²] / h</p>
+                <p>= h(2x + h) / h</p>
+                <p>= 2x + h</p>
+                <p>Für h → 0: <strong>f'(x) = 2x</strong></p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>💡 Das bedeutet:</h3>
+                <p>f'(x) ist eine FUNKTION! Für jedes x können wir die Steigung ablesen:</p>
+                <p>• Bei x=0: f'(0) = 2·0 = 0</p>
+                <p>• Bei x=3: f'(3) = 2·3 = 6</p>
+                <p>• Bei x=10: f'(10) = 2·10 = 20</p>
+            </div>
+
+            <h3>Übung: f(x) = x³</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> Leite f(x) = x³ ab mit der h-Methode für allgemeines x.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <div class="formula-box">
+                        <p>[(x+h)³ - x³] / h</p>
+                        <p>= [x³ + 3x²h + 3xh² + h³ - x³] / h</p>
+                        <p>= [3x²h + 3xh² + h³] / h</p>
+                        <p>= h(3x² + 3xh + h²) / h</p>
+                        <p>= 3x² + 3xh + h²</p>
+                        <p>Für h → 0: <strong>f'(x) = 3x²</strong></p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>⚡ TEIL 2: Die Potenzregel entdecken (12 Min.)</h2>
+            
+            <h3>Muster erkennen!</h3>
+            <div class="formula-box">
+                <p><strong>Beobachtungen:</strong></p>
+                <p>f(x) = x¹ → f'(x) = 1·x⁰ = 1</p>
+                <p>f(x) = x² → f'(x) = 2·x¹ = 2x</p>
+                <p>f(x) = x³ → f'(x) = 3·x² = 3x²</p>
+                <p>f(x) = x⁴ → f'(x) = 4·x³ = 4x³ (ohne Beweis)</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>🎯 POTENZREGEL</h3>
+                <p><strong>Für f(x) = xⁿ gilt: f'(x) = n·xⁿ⁻¹</strong></p>
+                <p>Der Exponent wird zum Faktor, der Exponent sinkt um 1!</p>
+            </div>
+            
+            <h3>Beispiele zur Potenzregel</h3>
+            <div class="example-box">
+                <p>f(x) = x⁵ → f'(x) = <strong>5x⁴</strong></p>
+                <p>f(x) = x¹⁰ → f'(x) = <strong>10x⁹</strong></p>
+                <p>f(x) = x → f'(x) = <strong>1</strong> (denn x = x¹)</p>
+                <p>f(x) = x⁰ = 1 → f'(x) = <strong>0</strong> (Konstanten haben Steigung 0!)</p>
+            </div>
+
+            <h3>Übungen</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe 1:</strong> f(x) = x⁷, f'(x) = ?</p>
+                <details><summary>Lösung</summary><p><strong>7x⁶</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Aufgabe 2:</strong> f(x) = x¹², f'(x) = ?</p>
+                <details><summary>Lösung</summary><p><strong>12x¹¹</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Aufgabe 3:</strong> f(x) = x, f'(x) = ?</p>
+                <details><summary>Lösung</summary><p><strong>1</strong></p></details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📊 TEIL 3: Graphen von f und f' (15 Min.)</h2>
+            
+            <h3>Zusammenhang visualisieren</h3>
+            <div class="example-box">
+                <p><strong>Regel:</strong></p>
+                <p>• Wo f steigt (f'(x) > 0) → f' ist positiv</p>
+                <p>• Wo f fällt (f'(x) < 0) → f' ist negativ</p>
+                <p>• Wo f horizontal verläuft (f'(x) = 0) → f' schneidet x-Achse</p>
+                <p>• Je steiler f, desto größer |f'(x)|</p>
+            </div>
+            
+            <h3>Beispiel: f(x) = x²</h3>
+            <div class="example-box">
+                <p><strong>Funktion:</strong> f(x) = x² (Parabel)</p>
+                <p><strong>Ableitung:</strong> f'(x) = 2x (Gerade durch Ursprung)</p>
+                
+                <p><strong>Beobachtungen:</strong></p>
+                <table>
+                    <tr><th>x < 0</th><td>f fällt</td><td>f' < 0</td></tr>
+                    <tr><th>x = 0</th><td>f hat Minimum</td><td>f' = 0</td></tr>
+                    <tr><th>x > 0</th><td>f steigt</td><td>f' > 0</td></tr>
+                </table>
+            </div>
+
+            <h3>Übung: Graphen zuordnen</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> Welcher Graph gehört zu f'(x), wenn f(x) = x³?</p>
+                <details>
+                    <summary>Lösung</summary>
+                    <p>f'(x) = 3x² (nach oben geöffnete Parabel)</p>
+                    <p>f' ist immer ≥ 0, weil x² nie negativ!</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2>🎮 QUIZ</h2>
+            <div class="quiz-card" data-question="1">
+                <p><strong>f(x) = x⁴, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">x³</button>
+                    <button class="quiz-option" data-correct="true">4x³</button>
+                    <button class="quiz-option" data-correct="false">4x⁴</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="2">
+                <p><strong>Die Potenzregel lautet: xⁿ → ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">nxⁿ</button>
+                    <button class="quiz-option" data-correct="true">n·xⁿ⁻¹</button>
+                    <button class="quiz-option" data-correct="false">nx + n</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="3">
+                <p><strong>f(x) = x⁶, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">6x⁵</button>
+                    <button class="quiz-option" data-correct="false">6x⁶</button>
+                    <button class="quiz-option" data-correct="false">x⁵</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="4">
+                <p><strong>Wenn f'(x) < 0, dann...</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">steigt f</button>
+                    <button class="quiz-option" data-correct="true">fällt f</button>
+                    <button class="quiz-option" data-correct="false">ist f konstant</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="stunde-3.html" class="btn btn-secondary">← Stunde 3</a>
+            <a href="stunde-5.html" class="btn btn-primary" id="next-lesson-btn" style="opacity: 0.5; pointer-events: none;">Weiter zu Stunde 5 → 🔒</a>
+        </div>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        const quiz = new QuizManager(4);
+        setInterval(() => {
+            const stats = storage.getQuizStats(4);
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (stats.percentage >= 75 && nextBtn) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                nextBtn.innerHTML = 'Weiter zu Stunde 5 → ✅';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

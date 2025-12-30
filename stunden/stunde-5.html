@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 5: Ableitungsregeln | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 5 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>⚡ Stunde 5: Ableitungsregeln</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Schnell und effizient ableiten</p>
+            <p style="color: var(--text-secondary);">⏱️ Zeitrahmen: 45-55 Minuten</p>
+        </header>
+
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <ul class="checklist">
+                <li><input type="checkbox" id="goal_0"><label for="goal_0">Potenzregel sicher anwenden</label></li>
+                <li><input type="checkbox" id="goal_1"><label for="goal_1">Faktorregel bei Koeffizienten nutzen</label></li>
+                <li><input type="checkbox" id="goal_2"><label for="goal_2">Summenregel für Polynome anwenden</label></li>
+                <li><input type="checkbox" id="goal_3"><label for="goal_3">Komplexe Polynome schnell ableiten</label></li>
+                <li><input type="checkbox" id="goal_4"><label for="goal_4">Ableitungen mental berechnen können</label></li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>📋 TEIL 1: Die 4 Ableitungsregeln (20 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>1️⃣ POTENZREGEL</h3>
+                <p><strong>f(x) = xⁿ → f'(x) = n·xⁿ⁻¹</strong></p>
+                <p>Beispiele:</p>
+                <p>• x² → 2x</p>
+                <p>• x⁵ → 5x⁴</p>
+                <p>• x¹⁰ → 10x⁹</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>2️⃣ KONSTANTENREGEL</h3>
+                <p><strong>f(x) = c → f'(x) = 0</strong></p>
+                <p>Konstanten haben Steigung 0!</p>
+                <p>Beispiele:</p>
+                <p>• f(x) = 5 → f'(x) = 0</p>
+                <p>• f(x) = -7 → f'(x) = 0</p>
+                <p>• f(x) = π → f'(x) = 0</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>3️⃣ FAKTORREGEL</h3>
+                <p><strong>f(x) = c·g(x) → f'(x) = c·g'(x)</strong></p>
+                <p>Konstante Faktoren bleiben beim Ableiten stehen!</p>
+                <p>Beispiele:</p>
+                <p>• 3x² → 3·2x = 6x</p>
+                <p>• 5x⁴ → 5·4x³ = 20x³</p>
+                <p>• -2x³ → -2·3x² = -6x²</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>4️⃣ SUMMENREGEL</h3>
+                <p><strong>f(x) = g(x) + h(x) → f'(x) = g'(x) + h'(x)</strong></p>
+                <p>Summanden einzeln ableiten!</p>
+                <p>Beispiele:</p>
+                <p>• x² + x³ → 2x + 3x²</p>
+                <p>• x⁴ - 2x² → 4x³ - 4x</p>
+            </div>
+
+            <h3>Kombination aller Regeln</h3>
+            <div class="example-box">
+                <p><strong>Beispiel 1:</strong> f(x) = 2x³ - 4x² + 7x - 3</p>
+                <div class="formula-box">
+                    <p><strong>Schritt für Schritt:</strong></p>
+                    <p>• 2x³ → 2·3x² = 6x²</p>
+                    <p>• -4x² → -4·2x = -8x</p>
+                    <p>• 7x → 7·1 = 7</p>
+                    <p>• -3 → 0</p>
+                    <p><strong>f'(x) = 6x² - 8x + 7</strong></p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Beispiel 2:</strong> f(x) = x⁴ + 3x² - 5x + 10</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f'(x) = 4x³ + 6x - 5</p>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Beispiel 3:</strong> f(x) = -x³ + 2x - 8</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f'(x) = -3x² + 2</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>🎯 TEIL 2: Übungsaufgaben (20 Min.)</h2>
+            
+            <div class="example-box">
+                <h4>Aufgabe 1:</h4>
+                <p>f(x) = 3x² + 5x - 2</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = 6x + 5</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 2:</h4>
+                <p>f(x) = x⁴ - 3x³ + 2x² - x + 7</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = 4x³ - 9x² + 4x - 1</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 3:</h4>
+                <p>f(x) = 10x⁵ - 6x² + x</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = 50x⁴ - 12x + 1</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 4:</h4>
+                <p>f(x) = 2x³ + 4x² - 8x + 15</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = 6x² + 8x - 8</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 5:</h4>
+                <p>f(x) = -3x⁴ + 7x - 12</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = -12x³ + 7</strong></p></details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 6 (schwierig):</h4>
+                <p>f(x) = ½x⁴ - ⅓x³ + ¼x²</p>
+                <details><summary>Lösung</summary><p><strong>f'(x) = 2x³ - x² + ½x</strong></p></details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>⚡ TEIL 3: Mental Math - Schnelles Ableiten (8 Min.)</h2>
+            
+            <div class="interactive-box">
+                <h3>💡 Tipps für schnelles Ableiten im Kopf:</h3>
+                <p><strong>1.</strong> Bei xⁿ: Exponent nach vorne, Exponent -1</p>
+                <p><strong>2.</strong> Bei c·xⁿ: c bleibt, dann Potenzregel</p>
+                <p><strong>3.</strong> Konstanten am Ende? Weg!</p>
+                <p><strong>4.</strong> Jeden Summand einzeln bearbeiten</p>
+            </div>
+
+            <h3>Blitz-Übungen (5 Sekunden pro Aufgabe!)</h3>
+            <div class="example-box">
+                <p>1. x³ → <strong>3x²</strong></p>
+                <p>2. 5x² → <strong>10x</strong></p>
+                <p>3. -x⁴ → <strong>-4x³</strong></p>
+                <p>4. 7x → <strong>7</strong></p>
+                <p>5. x⁶ + x → <strong>6x⁵ + 1</strong></p>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2>🎮 QUIZ</h2>
+            <div class="quiz-card" data-question="1">
+                <p><strong>f(x) = 3x² + 5x, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">6x + 5</button>
+                    <button class="quiz-option" data-correct="false">3x + 5</button>
+                    <button class="quiz-option" data-correct="false">6x² + 5x</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="2">
+                <p><strong>f(x) = x⁴ - 2x, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">4x³</button>
+                    <button class="quiz-option" data-correct="true">4x³ - 2</button>
+                    <button class="quiz-option" data-correct="false">x³ - 2</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="3">
+                <p><strong>f(x) = 7, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">0</button>
+                    <button class="quiz-option" data-correct="false">7</button>
+                    <button class="quiz-option" data-correct="false">7x</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="4">
+                <p><strong>f(x) = -2x³ + x, f'(x) = ?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">-2x² + 1</button>
+                    <button class="quiz-option" data-correct="true">-6x² + 1</button>
+                    <button class="quiz-option" data-correct="false">-6x³</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="stunde-4.html" class="btn btn-secondary">← Stunde 4</a>
+            <a href="stunde-6.html" class="btn btn-primary" id="next-lesson-btn" style="opacity: 0.5; pointer-events: none;">Weiter zu Stunde 6 → 🔒</a>
+        </div>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        const quiz = new QuizManager(5);
+        setInterval(() => {
+            const stats = storage.getQuizStats(5);
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (stats.percentage >= 75 && nextBtn) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                nextBtn.innerHTML = 'Weiter zu Stunde 6 → ✅';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

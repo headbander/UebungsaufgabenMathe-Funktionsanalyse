@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 2: Momentane Änderungsrate | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 2 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>🚗 Stunde 2: Momentane Änderungsrate</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Der Grenzwert und die Tangente</p>
+            <p style="color: var(--text-secondary);">⏱️ Zeitrahmen: 40-50 Minuten</p>
+        </header>
+
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <p>Nach dieser Stunde kannst du:</p>
+            <ul class="checklist">
+                <li><input type="checkbox" id="goal_0"><label for="goal_0">Erklären, warum mittlere Änderungsraten bei kleineren Intervallen besser werden</label></li>
+                <li><input type="checkbox" id="goal_1"><label for="goal_1">Den Unterschied zwischen Sekante und Tangente verstehen</label></li>
+                <li><input type="checkbox" id="goal_2"><label for="goal_2">Mit dem Differenzenquotienten arbeiten</label></li>
+                <li><input type="checkbox" id="goal_3"><label for="goal_3">Den Grenzübergang h → 0 intuitiv verstehen</label></li>
+                <li><input type="checkbox" id="goal_4"><label for="goal_4">Die momentane Änderungsrate als Grenzwert beschreiben</label></li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>🚗 TEIL 1: Das Tachometer-Problem (12 Min.)</h2>
+            
+            <h3>Wie misst ein Tacho die Geschwindigkeit?</h3>
+            
+            <div class="example-box">
+                <p><strong>Situation:</strong> Du fährst Auto und schaust auf den Tacho. Er zeigt: <strong>80 km/h</strong></p>
+                <p><strong>Frage:</strong> Was bedeutet das eigentlich?</p>
+                <p><strong>Antwort:</strong> Es bedeutet, dass du <strong>in diesem Moment</strong> mit 80 km/h unterwegs bist.</p>
+            </div>
+            
+            <h3>🤔 Gedankenexperiment</h3>
+            <p>Aber wie kann der Tacho eine <strong>momentane</strong> Geschwindigkeit messen?</p>
+            <p>Der Tacho macht eigentlich das:</p>
+            
+            <div class="formula-box">
+                <p><strong>Prinzip:</strong> Er misst, wie weit du in einer sehr kurzen Zeit kommst!</p>
+                <p>v = Weg / Zeit</p>
+                <p>Aber: Die Zeit ist <strong>sehr, sehr kurz</strong> (z.B. 0,01 Sekunden)</p>
+            </div>
+            
+            <h3>Beispiel: Geschwindigkeit näherungsweise berechnen</h3>
+            <p>Angenommen, du bist bei Position 100 km auf der Autobahn. Wir messen:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Zeitintervall</th>
+                        <th>Neue Position</th>
+                        <th>Zurückgelegter Weg</th>
+                        <th>Durchschnittsgeschw.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nach 1 Stunde</td>
+                        <td>180 km</td>
+                        <td>80 km</td>
+                        <td>80 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>Nach 0,5 Stunden</td>
+                        <td>140 km</td>
+                        <td>40 km</td>
+                        <td>80 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>Nach 0,1 Stunden</td>
+                        <td>108 km</td>
+                        <td>8 km</td>
+                        <td>80 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>Nach 0,01 Stunden</td>
+                        <td>100,8 km</td>
+                        <td>0,8 km</td>
+                        <td>80 km/h</td>
+                    </tr>
+                    <tr>
+                        <td>Nach 0,001 Stunden</td>
+                        <td>100,08 km</td>
+                        <td>0,08 km</td>
+                        <td>80 km/h</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="interactive-box">
+                <h3>💡 Kernidee</h3>
+                <p><strong>Je kleiner das Zeitintervall, desto besser nähern wir uns der momentanen Geschwindigkeit!</strong></p>
+                <p>Im Grenzfall (Intervall → 0) bekommen wir die <strong>exakte momentane Geschwindigkeit</strong>.</p>
+            </div>
+
+            <h3>Übung 1: Regentropfen</h3>
+            <div class="example-box">
+                <p>Ein Regentropfen fällt. Seine Höhe über dem Boden ist h(t) = 100 - 5t² (in Metern, t in Sekunden).</p>
+                <p><strong>Aufgabe:</strong> Berechne die mittlere Fallgeschwindigkeit zwischen t=2s und t=3s.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>h(2) = 100 - 5·4 = 80m</p>
+                    <p>h(3) = 100 - 5·9 = 55m</p>
+                    <p>v̄ = (55-80)/(3-2) = -25/1 = <strong>-25 m/s</strong></p>
+                    <p>(Negativ = nach unten)</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📐 TEIL 2: Sekanten werden zu Tangenten (15 Min.)</h2>
+            
+            <h3>Geometrische Interpretation</h3>
+            <p>Wir betrachten die Funktion <strong>f(x) = x²</strong> und den Punkt <strong>P(2, 4)</strong>.</p>
+            
+            <div class="interactive-box">
+                <h3>📊 Interaktive Visualisierung</h3>
+                <div id="desmos-sekante" style="width: 100%; height: 450px; border: 2px solid var(--border); border-radius: 12px;"></div>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    📊 Beobachte, wie die Sekante durch P und Q zur Tangente wird, wenn Q sich P nähert!<br>
+                    Bewege den Slider für h um Q zu verschieben!
+                </p>
+            </div>
+            
+            <h3>Die Sekanten-Steigung berechnen</h3>
+            <p>Wir wählen einen zweiten Punkt Q auf dem Graphen und berechnen die Sekantensteigung:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Punkt Q</th>
+                        <th>x-Koordinate</th>
+                        <th>y-Koordinate (x²)</th>
+                        <th>Sekantensteigung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Q₁</td>
+                        <td>4</td>
+                        <td>16</td>
+                        <td>(16-4)/(4-2) = <strong>6</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₂</td>
+                        <td>3</td>
+                        <td>9</td>
+                        <td>(9-4)/(3-2) = <strong>5</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₃</td>
+                        <td>2.5</td>
+                        <td>6.25</td>
+                        <td>(6.25-4)/(2.5-2) = <strong>4.5</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₄</td>
+                        <td>2.1</td>
+                        <td>4.41</td>
+                        <td>(4.41-4)/(2.1-2) = <strong>4.1</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₅</td>
+                        <td>2.01</td>
+                        <td>4.0401</td>
+                        <td>(4.0401-4)/(2.01-2) = <strong>4.01</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₆</td>
+                        <td>2.001</td>
+                        <td>4.004001</td>
+                        <td>(4.004-4)/(2.001-2) = <strong>4.001</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Q₇</td>
+                        <td>2.0001</td>
+                        <td>4.00040001</td>
+                        <td>≈ <strong>4.0001</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="example-box">
+                <h3>🎯 Beobachtung</h3>
+                <p>Die Sekantensteigung konvergiert gegen <strong>4</strong>!</p>
+                <p>Das ist die <strong>Tangentensteigung</strong> im Punkt P(2, 4).</p>
+                <p><strong>Die Tangente ist die Grenzlage der Sekante!</strong></p>
+            </div>
+            
+            <h3>Definition: Tangente</h3>
+            <div class="formula-box">
+                <p><strong>Tangente</strong> = Gerade, die den Graphen in einem Punkt "berührt"</p>
+                <p><strong>Tangentensteigung</strong> = Grenzwert der Sekantensteigungen</p>
+                <p>m = lim[h→0] [f(x+h) - f(x)] / h</p>
+            </div>
+
+            <h3>Übung 2: Tangente an x²</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> Für f(x) = x² am Punkt P(1, 1): Berechne die Sekantensteigung für Q bei x=1.5 und x=1.1</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p><strong>Für Q(1.5, 2.25):</strong></p>
+                    <p>m = (2.25-1)/(1.5-1) = 1.25/0.5 = <strong>2.5</strong></p>
+                    <p><strong>Für Q(1.1, 1.21):</strong></p>
+                    <p>m = (1.21-1)/(1.1-1) = 0.21/0.1 = <strong>2.1</strong></p>
+                    <p><strong>Vermutung:</strong> Die Tangentensteigung bei P(1,1) ist 2!</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📏 TEIL 3: Der Differenzenquotient (12 Min.)</h2>
+            
+            <h3>Allgemeine Notation</h3>
+            <p>Bisher haben wir mit konkreten Zahlen gearbeitet. Jetzt machen wir es allgemein:</p>
+            
+            <div class="formula-box">
+                <p><strong>Zwei Punkte auf dem Graphen:</strong></p>
+                <p>P: (x, f(x))</p>
+                <p>Q: (x+h, f(x+h))</p>
+                <p><strong>Sekantensteigung:</strong></p>
+                <p>m = [f(x+h) - f(x)] / [(x+h) - x]</p>
+                <p>m = [f(x+h) - f(x)] / h</p>
+            </div>
+            
+            <p>Das nennt man den <strong>Differenzenquotienten</strong>!</p>
+            
+            <h3>Beispiel 1: f(x) = x² an der Stelle x = 3</h3>
+            <div class="example-box">
+                <p><strong>Gegeben:</strong> f(x) = x², x = 3</p>
+                <p><strong>Gesucht:</strong> Sekantensteigung für h = 0.5</p>
+                <div class="formula-box">
+                    <p>f(3) = 9</p>
+                    <p>f(3+0.5) = f(3.5) = 12.25</p>
+                    <p>Differenzenquotient:</p>
+                    <p>[12.25 - 9] / 0.5 = 3.25 / 0.5 = <strong>6.5</strong></p>
+                </div>
+            </div>
+
+            <h3>Beispiel 2: Allgemein für beliebiges h</h3>
+            <div class="example-box">
+                <p><strong>Aufstellen des Differenzenquotienten:</strong></p>
+                <div class="formula-box">
+                    <p>f(3) = 9</p>
+                    <p>f(3+h) = (3+h)²</p>
+                    <p>Differenzenquotient:</p>
+                    <p>[(3+h)² - 9] / h</p>
+                </div>
+                <p><strong>Für verschiedene h-Werte:</strong></p>
+                <table>
+                    <tr><th>h</th><th>(3+h)²</th><th>Differenzenquotient</th></tr>
+                    <tr><td>1</td><td>16</td><td>(16-9)/1 = 7</td></tr>
+                    <tr><td>0.5</td><td>12.25</td><td>(12.25-9)/0.5 = 6.5</td></tr>
+                    <tr><td>0.1</td><td>9.61</td><td>(9.61-9)/0.1 = 6.1</td></tr>
+                    <tr><td>0.01</td><td>9.0601</td><td>(9.0601-9)/0.01 = 6.01</td></tr>
+                </table>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>💡 Erkenntnis</h3>
+                <p>Für h → 0 strebt der Differenzenquotient gegen <strong>6</strong>!</p>
+                <p>Das ist die <strong>momentane Änderungsrate</strong> (= Ableitung) an x = 3.</p>
+            </div>
+
+            <h3>Übung 3: Differenzenquotient aufstellen</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> Stelle den Differenzenquotienten für f(x) = x³ an der Stelle x = 2 auf.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f(2) = 8</p>
+                    <p>f(2+h) = (2+h)³</p>
+                    <p>Differenzenquotient: <strong>[(2+h)³ - 8] / h</strong></p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>🎯 TEIL 4: Der Grenzwert (8 Min.)</h2>
+            
+            <h3>Was passiert wenn h → 0?</h3>
+            <div class="example-box">
+                <p><strong>Frage:</strong> Warum setzen wir nicht einfach h = 0?</p>
+                <p><strong>Problem:</strong></p>
+                <div class="formula-box">
+                    <p>Für h = 0:</p>
+                    <p>[f(x+0) - f(x)] / 0 = [f(x) - f(x)] / 0 = 0/0</p>
+                </div>
+                <p><strong>0/0 ist mathematisch nicht definiert!</strong> (unbestimmter Ausdruck)</p>
+            </div>
+            
+            <h3>Die Lösung: Der Grenzwert</h3>
+            <p>Statt h = 0 zu setzen, lassen wir h immer näher an 0 herangehen:</p>
+            
+            <div class="formula-box">
+                <p><strong>Definition: Differentialquotient (Ableitung)</strong></p>
+                <p>f'(x) = lim[h→0] [f(x+h) - f(x)] / h</p>
+                <p>Sprich: "f Strich von x ist gleich dem Limes für h gegen 0 von..."</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>📚 Notation</h3>
+                <ul>
+                    <li><strong>f'(x)</strong> = "f Strich von x" = Ableitung</li>
+                    <li><strong>lim[h→0]</strong> = "Grenzwert für h gegen 0"</li>
+                    <li><strong>[f(x+h) - f(x)] / h</strong> = Differenzenquotient</li>
+                </ul>
+            </div>
+            
+            <h3>Konzeptuelle Fragen</h3>
+            <details>
+                <summary>💡 Warum nicht h = 0?</summary>
+                <p>Weil 0/0 undefiniert ist. Der Grenzwert umgeht dies, indem er fragt: "Wohin streben die Werte?"</p>
+            </details>
+            
+            <details>
+                <summary>💡 Was ist der Unterschied zwischen mittlerer und momentaner Änderungsrate?</summary>
+                <p><strong>Mittlere:</strong> Durchschnitt über Intervall (Sekante)<br>
+                <strong>Momentane:</strong> Exakt in einem Punkt (Tangente, Grenzwert für h→0)</p>
+            </details>
+        </section>
+
+        <section class="quiz-section">
+            <h2>🎮 ABSCHLUSS-QUIZ</h2>
+            <p>Teste dein Wissen! <span id="quiz-progress"></span></p>
+            
+            <div class="quiz-card" data-question="1">
+                <p><strong>Frage 1:</strong> Was passiert mit der Sekantensteigung, wenn h → 0?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Die Sekante verschwindet nicht!">Sie wird 0</button>
+                    <button class="quiz-option" data-correct="true">Sie wird zur Tangentensteigung</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Sie konvergiert!">Sie wird unendlich</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="2">
+                <p><strong>Frage 2:</strong> Warum können wir nicht einfach h = 0 setzen?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Das ist erlaubt, aber führt zu 0/0">Weil Division durch 0 verboten ist</button>
+                    <button class="quiz-option" data-correct="true">Weil wir 0/0 bekommen (undefiniert)</button>
+                    <button class="quiz-option" data-correct="false">Weil der Zähler 0 wird</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="3">
+                <p><strong>Frage 3:</strong> Der Differenzenquotient ist...</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">Die mittlere Änderungsrate</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Das ist der Differentialquotient!">Die momentane Änderungsrate</button>
+                    <button class="quiz-option" data-correct="false">Eine Gerade</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="4">
+                <p><strong>Frage 4:</strong> Die Ableitung f'(x) ist...</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">Der Differenzenquotient</button>
+                    <button class="quiz-option" data-correct="true">Der Grenzwert des Differenzenquotienten</button>
+                    <button class="quiz-option" data-correct="false">Die Sekantensteigung</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="5">
+                <p><strong>Frage 5:</strong> Für f(x)=x² bei x=2: Was ist die Sekantensteigung für h=0.1?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">4</button>
+                    <button class="quiz-option" data-correct="true">4.1</button>
+                    <button class="quiz-option" data-correct="false">4.5</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="stunde-1.html" class="btn btn-secondary">← Stunde 1</a>
+            <a href="../index.html" class="btn btn-secondary">Übersicht</a>
+            <a href="stunde-3.html" class="btn btn-primary" id="next-lesson-btn" style="opacity: 0.5; pointer-events: none;">
+                Weiter zu Stunde 3 → 🔒
+            </a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        const quiz = new QuizManager(2);
+        
+        const sekElement = document.getElementById('desmos-sekante');
+        if (sekElement) {
+            const calc = Desmos.GraphingCalculator(sekElement, {
+                keypad: false,
+                expressions: true,
+                settingsMenu: false
+            });
+            
+            calc.setExpression({ id: 'func', latex: 'f(x)=x^2', color: '#3B82F6' });
+            calc.setExpression({ id: 'P', latex: '(2, 4)', color: '#EF4444', pointSize: 12, label: 'P' });
+            calc.setExpression({ id: 'h', latex: 'h=2', sliderBounds: { min: 0.01, max: 3, step: 0.01 } });
+            calc.setExpression({ id: 'Q', latex: 'Q=(2+h, (2+h)^2)', color: '#10B981', pointSize: 10, label: 'Q' });
+            calc.setExpression({ id: 'sekante', latex: 'y-4=\\frac{(2+h)^2-4}{h}(x-2)', color: '#8B5CF6', lineStyle: Desmos.Styles.DASHED });
+            calc.setExpression({ id: 'tangente', latex: 'y-4=4(x-2)\\{h<0.1\\}', color: '#F59E0B', lineWidth: 2 });
+            calc.setMathBounds({ left: -1, right: 6, bottom: -1, top: 20 });
+        }
+        
+        setInterval(() => {
+            const stats = storage.getQuizStats(2);
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (stats.percentage >= 75 && nextBtn) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                nextBtn.innerHTML = 'Weiter zu Stunde 3 → ✅';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

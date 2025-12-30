@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 1: Bestand und Änderung | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 1 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header -->
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>📖 Stunde 1: Bestand und Änderung</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                Grundvorstellungen zur Ableitung aufbauen
+            </p>
+            <p style="color: var(--text-secondary);">
+                ⏱️ Zeitrahmen: 40-50 Minuten
+            </p>
+        </header>
+
+        <!-- Learning Goals -->
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <p>Nach dieser Stunde kannst du:</p>
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" id="goal_0">
+                    <label for="goal_0">Den Unterschied zwischen Bestand und Änderung erklären</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="goal_1">
+                    <label for="goal_1">Aus einem Graphen ablesen, wann etwas steigt, fällt oder konstant bleibt</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="goal_2">
+                    <label for="goal_2">Die mittlere Änderungsrate in einem Intervall berechnen</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="goal_3">
+                    <label for="goal_3">Erkennen, warum Durchschnittswerte manchmal irreführend sind</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="goal_4">
+                    <label for="goal_4">Situationen beschreiben, in denen die momentane Änderung wichtiger ist als der Bestand</label>
+                </li>
+            </ul>
+        </section>
+
+        <!-- TEIL 1 -->
+        <section class="content-section">
+            <h2>📖 TEIL 1: Was ist eigentlich "Änderung"? (10 Min.)</h2>
+            
+            <h3>Einstiegsbeispiel: Das Badewannen-Problem</h3>
+            
+            <p>Stell dir vor, du füllst eine Badewanne. Wir können zwei verschiedene Fragen stellen:</p>
+            
+            <div class="example-box">
+                <p><strong>Frage 1 (Bestand):</strong> Wie viel Wasser ist jetzt in der Wanne?<br>
+                → Antwort: 50 Liter</p>
+                
+                <p><strong>Frage 2 (Änderung):</strong> Wie schnell fließt das Wasser gerade rein?<br>
+                → Antwort: 10 Liter pro Minute</p>
+            </div>
+            
+            <p>Das ist der fundamentale Unterschied:</p>
+            <ul>
+                <li><strong>Bestand</strong> = Was ist da? (Zustand)</li>
+                <li><strong>Änderung</strong> = Wie schnell verändert sich das? (Rate)</li>
+            </ul>
+            
+            <h3>💡 Warum ist die Änderung wichtig?</h3>
+            
+            <p>Betrachte diese Situationen:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Situation</th>
+                        <th>Bestand</th>
+                        <th>Änderung</th>
+                        <th>Was ist wichtiger?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Auto fährt</td>
+                        <td>Position: 50 km von Zuhause</td>
+                        <td>Geschwindigkeit: 80 km/h</td>
+                        <td>Beides!</td>
+                    </tr>
+                    <tr>
+                        <td>Akku-Stand</td>
+                        <td>30%</td>
+                        <td>-5% pro Stunde</td>
+                        <td>Änderung! (Wann ist er leer?)</td>
+                    </tr>
+                    <tr>
+                        <td>Kontostand</td>
+                        <td>1000 €</td>
+                        <td>+50 € pro Monat</td>
+                        <td>Beides!</td>
+                    </tr>
+                    <tr>
+                        <td>Fieber</td>
+                        <td>38.5°C</td>
+                        <td>+0.2°C pro Stunde</td>
+                        <td>Änderung! (Steigt es weiter?)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="interactive-box">
+                <h3>💭 Kernidee</h3>
+                <p><strong>Oft ist die Änderung sogar wichtiger als der aktuelle Zustand!</strong></p>
+            </div>
+        </section>
+
+        <!-- TEIL 2 -->
+        <section class="content-section">
+            <h2>📊 TEIL 2: Änderungen am Graphen ablesen (15 Min.)</h2>
+            
+            <h3>Beispiel: Die Hotel-Belegung</h3>
+            
+            <p>Ein Hotel hat 200 Zimmer. Dieser Graph zeigt, wie viele Zimmer belegt sind:</p>
+            
+            <div class="interactive-box">
+                <h3>🏨 Interaktive Visualisierung</h3>
+                <div id="desmos-hotel" style="width: 100%; height: 400px; border: 2px solid var(--border); border-radius: 12px;"></div>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    📊 Der Graph zeigt die Belegung über 24 Stunden. Beobachte, wo er steigt, fällt oder konstant bleibt!
+                </p>
+            </div>
+            
+            <h3>Aufgabe: Graph interpretieren</h3>
+            
+            <details>
+                <summary>💡 Frage 1: Wann sind am meisten Zimmer belegt?</summary>
+                <p><strong>Antwort:</strong> Um 15 Uhr (195 Zimmer)</p>
+            </details>
+            
+            <details>
+                <summary>💡 Frage 2: Wann steigt die Belegung am stärksten?</summary>
+                <p><strong>Antwort:</strong> Zwischen 16 und 20 Uhr (am steilsten!)</p>
+            </details>
+            
+            <details>
+                <summary>💡 Frage 3: Was bedeutet es, wenn der Graph horizontal verläuft?</summary>
+                <p><strong>Antwort:</strong> Die Belegung ändert sich nicht (keine Ankünfte/Abfahrten)</p>
+            </details>
+            
+            <details>
+                <summary>💡 Frage 4: Was bedeutet es, wenn der Graph fällt?</summary>
+                <p><strong>Antwort:</strong> Es fahren mehr Gäste ab als ankommen</p>
+            </details>
+            
+            <div class="example-box">
+                <h3>🎓 Wichtige Beobachtung</h3>
+                <p><strong>Der Bestand</strong> (y-Wert) sagt uns, WAS gerade los ist.</p>
+                <p><strong>Die Steigung</strong> (wie steil der Graph ist) sagt uns, WIE SCHNELL sich etwas ändert.</p>
+            </div>
+        </section>
+
+        <!-- TEIL 3 -->
+        <section class="content-section">
+            <h2>🧮 TEIL 3: Die mittlere Änderungsrate berechnen (15 Min.)</h2>
+            
+            <h3>Was ist die "mittlere Änderungsrate"?</h3>
+            
+            <p><strong>Definition (intuitiv):</strong><br>
+            Die mittlere Änderungsrate sagt uns, um wie viel sich etwas <strong>pro Zeiteinheit</strong> im Durchschnitt geändert hat.</p>
+            
+            <div class="formula-box">
+                <p><strong>Formel:</strong></p>
+                <p>Mittlere Änderungsrate = (Endwert - Startwert) / (Endzeit - Startzeit)</p>
+                <p>= Δy / Δx</p>
+                <p>= (y₂ - y₁) / (x₂ - x₁)</p>
+            </div>
+            
+            <p>Das ist die <strong>Sekantensteigung</strong> zwischen zwei Punkten!</p>
+            
+            <h3>Beispiel 1: Tankfüllung</h3>
+            
+            <div class="example-box">
+                <p>Ein Auto fährt los mit vollem Tank (50 Liter). Nach 2 Stunden sind noch 30 Liter im Tank.</p>
+                
+                <p><strong>Berechnung:</strong></p>
+                <div class="formula-box">
+                    <p>Startwert: 50 L (bei t = 0h)<br>
+                    Endwert: 30 L (bei t = 2h)</p>
+                    
+                    <p>Mittlere Änderungsrate = (30 - 50) / (2 - 0)<br>
+                    = -20 / 2<br>
+                    = -10 Liter pro Stunde</p>
+                </div>
+                
+                <p><strong>Interpretation:</strong> Im Durchschnitt verbraucht das Auto 10 Liter pro Stunde.</p>
+            </div>
+            
+            <h3>Beispiel 2: Bevölkerungswachstum</h3>
+            
+            <div class="example-box">
+                <p>Eine Stadt hatte 2020 genau 50.000 Einwohner, 2025 sind es 52.500 Einwohner.</p>
+                
+                <details>
+                    <summary>💡 Berechne die mittlere Änderungsrate</summary>
+                    <div class="formula-box">
+                        <p>Mittlere Änderungsrate = (52.500 - 50.000) / (2025 - 2020)<br>
+                        = 2.500 / 5<br>
+                        = <strong>500 Einwohner pro Jahr</strong></p>
+                    </div>
+                </details>
+            </div>
+            
+            <h3>🎯 Übungsaufgaben: Mittlere Änderungsrate</h3>
+            
+            <div class="example-box">
+                <h4>Aufgabe 1 (leicht):</h4>
+                <p>Ein Handy-Akku hat um 8:00 Uhr 100% und um 12:00 Uhr noch 60%.<br>
+                Berechne die mittlere Änderungsrate.</p>
+                
+                <details>
+                    <summary>💡 Lösung anzeigen</summary>
+                    <div class="formula-box">
+                        <p>Δy = 60% - 100% = -40%<br>
+                        Δx = 12h - 8h = 4h</p>
+                        
+                        <p>Mittlere Änderungsrate = -40% / 4h = <strong>-10% pro Stunde</strong></p>
+                    </div>
+                    <p><strong>Interpretation:</strong> Der Akku verliert durchschnittlich 10% pro Stunde.</p>
+                </details>
+            </div>
+            
+            <div class="example-box">
+                <h4>Aufgabe 2 (mittel):</h4>
+                <p>Ein Läufer ist nach 10 Minuten 1,5 km weit gekommen, nach 25 Minuten sind es 3,2 km.<br>
+                Berechne die mittlere Geschwindigkeit in diesem Intervall.</p>
+                
+                <details>
+                    <summary>💡 Lösung anzeigen</summary>
+                    <div class="formula-box">
+                        <p>Δs = 3,2 km - 1,5 km = 1,7 km<br>
+                        Δt = 25 min - 10 min = 15 min = 0,25 h</p>
+                        
+                        <p>Mittlere Geschwindigkeit = 1,7 km / 0,25 h = <strong>6,8 km/h</strong></p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="example-box">
+                <h4>Aufgabe 3 (schwer):</h4>
+                <p>Die Temperatur in einem Raum ist um 6:00 Uhr bei 18°C, um 14:00 Uhr bei 24°C und um 20:00 Uhr wieder bei 19°C.</p>
+                
+                <p>a) Berechne die mittlere Änderungsrate zwischen 6:00 und 14:00 Uhr.<br>
+                b) Berechne die mittlere Änderungsrate zwischen 14:00 und 20:00 Uhr.<br>
+                c) Was fällt dir auf?</p>
+                
+                <details>
+                    <summary>💡 Lösung anzeigen</summary>
+                    <p><strong>a)</strong> Δy = 24 - 18 = 6°C, Δx = 8h<br>
+                    → 6/8 = <strong>0,75°C pro Stunde</strong> (Temperatur steigt)</p>
+                    
+                    <p><strong>b)</strong> Δy = 19 - 24 = -5°C, Δx = 6h<br>
+                    → -5/6 ≈ <strong>-0,83°C pro Stunde</strong> (Temperatur fällt)</p>
+                    
+                    <p><strong>c) Beobachtung:</strong> Die Änderungsrate kann sich ändern! Im ersten Intervall steigt die Temperatur, im zweiten fällt sie. Das ist wichtig für später!</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- TEIL 4 -->
+        <section class="content-section">
+            <h2>🤔 TEIL 4: Das Problem mit Durchschnitten (8 Min.)</h2>
+            
+            <h3>Warum "mittlere" Änderungsrate nicht immer aussagekräftig ist</h3>
+            
+            <div class="example-box">
+                <h4>Beispiel: Die Achterbahnfahrt</h4>
+                
+                <p>Eine Achterbahn startet bei 0 m Höhe und ist nach 30 Sekunden wieder bei 0 m.</p>
+                
+                <p><strong>Mittlere Änderungsrate:</strong></p>
+                <div class="formula-box">
+                    <p>Δh = 0 m - 0 m = 0 m<br>
+                    Δt = 30 s</p>
+                    
+                    <p>→ Mittlere Änderungsrate = <strong>0 m/s</strong></p>
+                </div>
+                
+                <p><strong>Aber:</strong> Das bedeutet doch nicht, dass die Achterbahn stillsteht! 🎢</p>
+                
+                <p>In der Zwischenzeit:</p>
+                <ul>
+                    <li>Ist sie auf 40 m Höhe hochgefahren</li>
+                    <li>Mit 80 km/h wieder runtergerast</li>
+                    <li>Hat Loopings gemacht</li>
+                    <li>...</li>
+                </ul>
+                
+                <div class="interactive-box">
+                    <h3>🎯 Die Moral:</h3>
+                    <p>Die mittlere Änderungsrate über ein großes Intervall sagt uns nichts über das, was <strong>zwischendrin</strong> passiert!</p>
+                </div>
+            </div>
+            
+            <h3>💡 Was wir eigentlich wollen</h3>
+            
+            <p>Wir wollen wissen, wie schnell sich etwas <strong>in einem ganz bestimmten Moment</strong> ändert.</p>
+            
+            <ul>
+                <li>Wie schnell fährt das Auto <strong>genau jetzt</strong>? (Tacho!)</li>
+                <li>Wie schnell wächst die Pflanze <strong>heute</strong>?</li>
+                <li>Wie schnell steigt die Temperatur <strong>gerade in diesem Moment</strong>?</li>
+            </ul>
+            
+            <div class="interactive-box">
+                <p>→ Das ist die <strong>momentane Änderungsrate</strong> = <strong>Ableitung</strong></p>
+                <p style="color: var(--text-secondary);">(Das ist das Thema der nächsten Stunde!)</p>
+            </div>
+        </section>
+
+        <!-- ZUSAMMENFASSUNG -->
+        <section class="content-section">
+            <h2>📝 ZUSAMMENFASSUNG Stunde 1</h2>
+            
+            <h3>Was hast du gelernt?</h3>
+            
+            <div class="example-box">
+                <h4>✅ Bestand vs. Änderung</h4>
+                <ul>
+                    <li>Bestand = Zustand (Wie viel ist da?)</li>
+                    <li>Änderung = Rate (Wie schnell ändert sich das?)</li>
+                </ul>
+            </div>
+            
+            <div class="example-box">
+                <h4>✅ Graphen interpretieren</h4>
+                <ul>
+                    <li>Steigender Graph → Zunahme</li>
+                    <li>Fallender Graph → Abnahme</li>
+                    <li>Horizontaler Graph → Keine Änderung</li>
+                    <li>Steilheit → Geschwindigkeit der Änderung</li>
+                </ul>
+            </div>
+            
+            <div class="example-box">
+                <h4>✅ Mittlere Änderungsrate berechnen</h4>
+                <ul>
+                    <li>Formel: (y₂ - y₁) / (x₂ - x₁)</li>
+                    <li>Geometrisch: Sekantensteigung</li>
+                    <li>Problem: Sagt nichts über den genauen Moment</li>
+                </ul>
+            </div>
+            
+            <div class="example-box">
+                <h4>✅ Warum wir mehr brauchen</h4>
+                <ul>
+                    <li>Durchschnitte verschleiern, was zwischendrin passiert</li>
+                    <li>Wir wollen die momentane Änderungsrate</li>
+                    <li>Das führt zur Ableitung (nächste Stunde!)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ABSCHLUSS-QUIZ -->
+        <section class="quiz-section">
+            <h2>🎮 ABSCHLUSS-QUIZ</h2>
+            <p>Teste dein Wissen! <span id="quiz-progress"></span></p>
+            
+            <!-- Quiz 1 -->
+            <div class="quiz-card" data-question="1">
+                <p><strong>Frage 1:</strong> Welcher Graph zeigt eine <strong>konstante</strong> Änderungsrate?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Parabeln haben unterschiedliche Steigungen an verschiedenen Stellen.">Parabel</button>
+                    <button class="quiz-option" data-correct="true">Gerade</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Exponentialfunktionen haben variierende Steigungen.">Exponentialfunktion</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <!-- Quiz 2 -->
+            <div class="quiz-card" data-question="2">
+                <p><strong>Frage 2:</strong> Ein Auto fährt in 3 Stunden 240 km. Die mittlere Geschwindigkeit ist...</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Das wären 240 km/h, aber nur wenn es in 1 Stunde 240 km fährt!">240 km/h</button>
+                    <button class="quiz-option" data-correct="true">80 km/h</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Nochmal nachrechnen: 240 km / 3 h = ?">60 km/h</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <!-- Quiz 3 -->
+            <div class="quiz-card" data-question="3">
+                <p><strong>Frage 3:</strong> Was ist wichtiger beim Autofahren: Position oder Geschwindigkeit?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Die Position allein reicht nicht - du musst auch wissen, wie schnell du fährst!">Position</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Die Geschwindigkeit allein reicht nicht - du musst auch wissen, wo du bist!">Geschwindigkeit</button>
+                    <button class="quiz-option" data-correct="true">Beides</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <!-- Quiz 4 -->
+            <div class="quiz-card" data-question="4">
+                <p><strong>Frage 4:</strong> Die mittlere Änderungsrate ist geometrisch...</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false" data-hint="Die Höhe ist der y-Wert, nicht die Steigung.">Die Höhe eines Punktes</button>
+                    <button class="quiz-option" data-correct="false" data-hint="Die Tangente berührt nur einen Punkt - das kommt in Stunde 2!">Die Steigung einer Tangente</button>
+                    <button class="quiz-option" data-correct="true">Die Steigung einer Sekante</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <!-- VORSCHAU -->
+        <section class="content-section">
+            <h2>🔮 VORSCHAU auf Stunde 2</h2>
+            
+            <p>In der nächsten Stunde werden wir:</p>
+            <ul>
+                <li>Von der mittleren zur <strong>momentanen</strong> Änderungsrate kommen</li>
+                <li>Sehen, was passiert, wenn wir das Intervall immer kleiner machen</li>
+                <li>Die Idee des <strong>Grenzwerts</strong> kennenlernen</li>
+                <li>Tangenten als "Grenzlage von Sekanten" verstehen</li>
+            </ul>
+            
+            <div class="interactive-box">
+                <p><strong>Vorbereitung:</strong> Überlege dir: Wie könnte man die Geschwindigkeit <strong>exakt jetzt</strong> messen?</p>
+            </div>
+            
+            <div style="text-align: center; margin: 3rem 0;">
+                <a href="../index.html" class="btn btn-secondary">← Zurück zur Übersicht</a>
+                <a href="stunde-2.html" class="btn btn-primary" id="next-lesson-btn" style="opacity: 0.5; pointer-events: none;">
+                    Weiter zu Stunde 2 → 🔒
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        // Initialize Quiz for Lesson 1
+        const quiz = new QuizManager(1);
+        
+        // Initialize Desmos Graph for Hotel Example
+        const hotelElement = document.getElementById('desmos-hotel');
+        if (hotelElement) {
+            const calculator = Desmos.GraphingCalculator(hotelElement, {
+                keypad: false,
+                expressions: false,
+                settingsMenu: false,
+                zoomButtons: false
+            });
+            
+            // Define hotel occupancy function (piecewise)
+            calculator.setExpression({
+                id: 'hotel',
+                latex: 'f(x) = \\{0 \\leq x \\leq 6: 120, 6 < x \\leq 10: 120 + 15(x-6), 10 < x \\leq 15: 180 + 3(x-10), 15 < x \\leq 16: 195 - 95(x-15), 16 < x \\leq 20: 100 + 21.25(x-16), 20 < x \\leq 24: 185\\}',
+                color: '#3B82F6',
+                lineWidth: 3
+            });
+            
+            calculator.setMathBounds({
+                left: 0,
+                right: 24,
+                bottom: 0,
+                top: 200
+            });
+            
+            calculator.setExpression({
+                id: 'xaxis',
+                latex: 'y=0',
+                color: '#000000',
+                lineStyle: Desmos.Styles.DASHED
+            });
+            
+            // Add labels
+            calculator.setExpression({
+                id: 'xlabel',
+                latex: '(12, -10)',
+                label: 'Uhrzeit (Stunden)',
+                showLabel: true,
+                labelSize: Desmos.LabelSizes.SMALL
+            });
+        }
+        
+        // Check if lesson can be unlocked (quiz completed)
+        setInterval(() => {
+            const stats = storage.getQuizStats(1);
+            const nextBtn = document.getElementById('next-lesson-btn');
+            
+            if (stats.percentage >= 75 && nextBtn) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                nextBtn.innerHTML = 'Weiter zu Stunde 2 → ✅';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

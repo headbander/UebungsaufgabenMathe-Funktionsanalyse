@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 6: f und f' verstehen | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 6 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>🎯 Stunde 6: f und f' verstehen</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Monotonie und Extremstellen</p>
+            <p style="color: var(--text-secondary);">⏱️ Zeitrahmen: 45-55 Minuten</p>
+        </header>
+
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <ul class="checklist">
+                <li><input type="checkbox" id="goal_0"><label for="goal_0">Monotonie-Intervalle mit f'(x) bestimmen</label></li>
+                <li><input type="checkbox" id="goal_1"><label for="goal_1">Notwendige Bedingung für Extremstellen kennen</label></li>
+                <li><input type="checkbox" id="goal_2"><label for="goal_2">Kandidaten für Extremstellen finden</label></li>
+                <li><input type="checkbox" id="goal_3"><label for="goal_3">Graphen von f und f' richtig verbinden</label></li>
+                <li><input type="checkbox" id="goal_4"><label for="goal_4">Praktische Anwendungen verstehen</label></li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>📈 TEIL 1: Monotonie (15 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>Zusammenhang zwischen f und f'</h3>
+                <p><strong>f'(x) > 0</strong> → f steigt (streng monoton steigend)</p>
+                <p><strong>f'(x) < 0</strong> → f fällt (streng monoton fallend)</p>
+                <p><strong>f'(x) = 0</strong> → f hat waagerechte Tangente (Kandidat für Extremstelle)</p>
+            </div>
+            
+            <h3>Beispiel 1: f(x) = x²</h3>
+            <div class="example-box">
+                <p><strong>Funktion:</strong> f(x) = x²</p>
+                <p><strong>Ableitung:</strong> f'(x) = 2x</p>
+                
+                <p><strong>Monotonie-Analyse:</strong></p>
+                <table>
+                    <tr><th>Intervall</th><th>f'(x)</th><th>Vorzeichen</th><th>Monotonie</th></tr>
+                    <tr><td>x < 0</td><td>2x</td><td>negativ</td><td>fallend ↘</td></tr>
+                    <tr><td>x = 0</td><td>0</td><td>Null</td><td>Extremstelle?</td></tr>
+                    <tr><td>x > 0</td><td>2x</td><td>positiv</td><td>steigend ↗</td></tr>
+                </table>
+                
+                <p><strong>Interpretation:</strong> Bei x=0 ist ein Minimum (Vorzeichenwechsel von - zu +)</p>
+            </div>
+            
+            <h3>Beispiel 2: f(x) = -x² + 4x</h3>
+            <div class="example-box">
+                <p><strong>Ableitung:</strong> f'(x) = -2x + 4</p>
+                
+                <p><strong>Nullstelle von f':</strong></p>
+                <div class="formula-box">
+                    <p>-2x + 4 = 0</p>
+                    <p>-2x = -4</p>
+                    <p>x = 2</p>
+                </div>
+                
+                <p><strong>Monotonie-Tabelle:</strong></p>
+                <table>
+                    <tr><th>Intervall</th><th>f'(x)</th><th>Monotonie</th></tr>
+                    <tr><td>x < 2</td><td>positiv</td><td>steigend ↗</td></tr>
+                    <tr><td>x = 2</td><td>0</td><td>Extremstelle</td></tr>
+                    <tr><td>x > 2</td><td>negativ</td><td>fallend ↘</td></tr>
+                </table>
+                
+                <p><strong>Ergebnis:</strong> Bei x=2 ist ein Maximum (Vorzeichenwechsel von + zu -)</p>
+            </div>
+
+            <h3>Übung: f(x) = x³ - 3x</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> Bestimme die Monotonie-Intervalle.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f'(x) = 3x² - 3</p>
+                    <p>Nullstellen: 3x² - 3 = 0 → x² = 1 → x = ±1</p>
+                    <p>• x < -1: f' > 0 → steigend</p>
+                    <p>• -1 < x < 1: f' < 0 → fallend</p>
+                    <p>• x > 1: f' > 0 → steigend</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>🔍 TEIL 2: Extremstellen (18 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>Notwendige Bedingung</h3>
+                <p><strong>Wenn f bei x₀ ein Extremum hat, DANN f'(x₀) = 0</strong></p>
+                <p><strong>ABER:</strong> f'(x₀) = 0 bedeutet NICHT automatisch Extremum!</p>
+                <p>(Könnte auch Sattelpunkt sein, z.B. bei f(x) = x³)</p>
+            </div>
+            
+            <h3>Algorithmus zum Finden von Extremstellen</h3>
+            <div class="formula-box">
+                <p><strong>Schritt 1:</strong> Berechne f'(x)</p>
+                <p><strong>Schritt 2:</strong> Löse f'(x) = 0 (Kandidaten finden)</p>
+                <p><strong>Schritt 3:</strong> Prüfe Vorzeichenwechsel von f'</p>
+                <p><strong>Schritt 4:</strong> Bestimme Art: Maximum oder Minimum?</p>
+            </div>
+            
+            <h3>Beispiel: f(x) = x³ - 3x² + 2</h3>
+            <div class="example-box">
+                <p><strong>Schritt 1: Ableitung</strong></p>
+                <p>f'(x) = 3x² - 6x</p>
+                
+                <p><strong>Schritt 2: Nullstellen</strong></p>
+                <div class="formula-box">
+                    <p>3x² - 6x = 0</p>
+                    <p>3x(x - 2) = 0</p>
+                    <p>x₁ = 0 oder x₂ = 2</p>
+                </div>
+                
+                <p><strong>Schritt 3 & 4: Vorzeichentabelle</strong></p>
+                <table>
+                    <tr><th>x</th><th>-1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+                    <tr><th>f'(x)</th><td>+</td><td>0</td><td>-</td><td>0</td><td>+</td></tr>
+                    <tr><th>f</th><td>↗</td><td><strong>MAX</strong></td><td>↘</td><td><strong>MIN</strong></td><td>↗</td></tr>
+                </table>
+                
+                <p><strong>Ergebnis:</strong></p>
+                <p>• Bei x=0: Maximum (+ zu -)</p>
+                <p>• Bei x=2: Minimum (- zu +)</p>
+            </div>
+
+            <h3>Sonderfall: Sattelpunkt</h3>
+            <div class="example-box">
+                <p><strong>Beispiel:</strong> f(x) = x³</p>
+                <p>f'(x) = 3x²</p>
+                <p>f'(0) = 0, ABER kein Extremum!</p>
+                <p><strong>Warum?</strong> Kein Vorzeichenwechsel (f' ≥ 0 überall)</p>
+            </div>
+
+            <h3>Übung: Finde Extremstellen</h3>
+            <div class="example-box">
+                <p><strong>Aufgabe:</strong> f(x) = x⁴ - 4x²</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f'(x) = 4x³ - 8x = 4x(x² - 2)</p>
+                    <p>Nullstellen: x₁ = 0, x₂ = √2, x₃ = -√2</p>
+                    <p>Vorzeichentabelle erstellen...</p>
+                    <p>Maximum bei x=0, Minima bei x=±√2</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📊 TEIL 3: Graphen zuordnen (10 Min.)</h2>
+            
+            <div class="interactive-box">
+                <h3>🎯 Regeln für Graphen-Zuordnung</h3>
+                <p><strong>1.</strong> Wo f Extremstellen hat → f' schneidet x-Achse</p>
+                <p><strong>2.</strong> Wo f steigt → f' über x-Achse</p>
+                <p><strong>3.</strong> Wo f fällt → f' unter x-Achse</p>
+                <p><strong>4.</strong> Je steiler f → desto größer |f'|</p>
+            </div>
+
+            <h3>Beispiel: Zuordnung</h3>
+            <div class="example-box">
+                <p><strong>Gegeben:</strong> f(x) = x² - 2x</p>
+                <p><strong>Gesucht:</strong> Wie sieht f'(x) aus?</p>
+                
+                <details>
+                    <summary>💡 Analyse</summary>
+                    <p>f'(x) = 2x - 2 (Gerade!)</p>
+                    <p>• Nullstelle bei x=1</p>
+                    <p>• Steigung = 2</p>
+                    <p>• Schneidet y-Achse bei y=-2</p>
+                </details>
+            </div>
+
+            <h3>Übung: Umgekehrt</h3>
+            <div class="example-box">
+                <p><strong>Gegeben:</strong> f'(x) = x² (Parabel)</p>
+                <p><strong>Frage:</strong> Was kannst du über f sagen?</p>
+                <details>
+                    <summary>💡 Antwort</summary>
+                    <p>• f' ist immer ≥ 0 → f steigt (oder konstant bei x=0)</p>
+                    <p>• f' = 0 nur bei x=0 → mögliches Minimum bei x=0</p>
+                    <p>• f ist wahrscheinlich x³-artig</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>🌍 TEIL 4: Anwendungen (8 Min.)</h2>
+            
+            <h3>Praxisbeispiel: Gewinnmaximierung</h3>
+            <div class="example-box">
+                <p><strong>Situation:</strong> Ein Unternehmen hat Gewinnfunktion</p>
+                <p>G(x) = -x² + 10x - 16 (x = produzierte Menge in 1000 Stück)</p>
+                
+                <p><strong>Frage:</strong> Bei welcher Menge ist der Gewinn maximal?</p>
+                
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>G'(x) = -2x + 10</p>
+                    <p>G'(x) = 0: -2x + 10 = 0 → x = 5</p>
+                    <p>Vorzeichenwechsel: + zu - → Maximum</p>
+                    <p><strong>Antwort: Bei 5000 Stück ist der Gewinn maximal!</strong></p>
+                    <p>Maximaler Gewinn: G(5) = -25 + 50 - 16 = 9 (also 9000€)</p>
+                </details>
+            </div>
+
+            <h3>Praxisbeispiel: Materialverbrauch</h3>
+            <div class="example-box">
+                <p><strong>Situation:</strong> Dose mit Volumen 1L (1000cm³)</p>
+                <p>Oberfläche: A(r) = 2πr² + 2000/r (r = Radius in cm)</p>
+                
+                <p><strong>Frage:</strong> Welcher Radius minimiert Material?</p>
+                
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>A'(r) = 4πr - 2000/r²</p>
+                    <p>A'(r) = 0: 4πr³ = 2000 → r ≈ 5,42 cm</p>
+                    <p><strong>Optimaler Radius: ca. 5,4 cm</strong></p>
+                </details>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2>🎮 ABSCHLUSS-QUIZ</h2>
+            
+            <div class="quiz-card" data-question="1">
+                <p><strong>f'(2) = 0. Was bedeutet das?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">Definitiv ein Maximum</button>
+                    <button class="quiz-option" data-correct="true">Kandidat für Extremstelle</button>
+                    <button class="quiz-option" data-correct="false">Kein Extremum möglich</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="2">
+                <p><strong>Wenn f'(x) > 0, dann...</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">steigt f</button>
+                    <button class="quiz-option" data-correct="false">fällt f</button>
+                    <button class="quiz-option" data-correct="false">hat f ein Extremum</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="3">
+                <p><strong>Vorzeichenwechsel + zu -</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">Maximum</button>
+                    <button class="quiz-option" data-correct="false">Minimum</button>
+                    <button class="quiz-option" data-correct="false">Sattelpunkt</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="4">
+                <p><strong>f(x) = x², wo ist das Minimum?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">x = 1</button>
+                    <button class="quiz-option" data-correct="true">x = 0</button>
+                    <button class="quiz-option" data-correct="false">x = -1</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <div class="example-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border: none;">
+                <h2>🎉 Glückwunsch!</h2>
+                <p style="font-size: 1.3rem; margin: 1rem 0;">Du hast alle 6 Grundlagen-Stunden abgeschlossen!</p>
+                <p>Du beherrschst jetzt:</p>
+                <p>✅ Mittlere und momentane Änderungsraten<br>
+                ✅ h-Methode und Ableitungsregeln<br>
+                ✅ Monotonie und Extremstellen<br>
+                ✅ Zusammenhang zwischen f und f'</p>
+                <p style="margin-top: 1.5rem;"><strong>Du bist bereit für komplexere Aufgaben!</strong></p>
+            </div>
+            <a href="stunde-5.html" class="btn btn-secondary">← Stunde 5</a>
+            <a href="../index.html" class="btn btn-primary">Zurück zur Übersicht</a>
+        </div>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>const quiz = new QuizManager(6);</script>
+</body>
+</html>

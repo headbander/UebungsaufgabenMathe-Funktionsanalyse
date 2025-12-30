@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunde 3: Die h-Methode | Funktionsuntersuchung</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+    <nav class="sticky-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="nav-back">← Zurück</a>
+            <span class="nav-center">Stunde 3 von 6</span>
+            <span class="nav-progress">0%</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header style="text-align: center; margin: 3rem 0;">
+            <h1>🧮 Stunde 3: Die h-Methode</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                Ableitung an einer Stelle konkret berechnen
+            </p>
+            <p style="color: var(--text-secondary);">⏱️ Zeitrahmen: 45-55 Minuten</p>
+        </header>
+
+        <section class="learning-goals">
+            <h2>🎯 Lernziele</h2>
+            <ul class="checklist">
+                <li><input type="checkbox" id="goal_0"><label for="goal_0">Die 4 Schritte der h-Methode sicher durchführen</label></li>
+                <li><input type="checkbox" id="goal_1"><label for="goal_1">Ableitungen von x², x³, x⁴ an beliebigen Stellen berechnen</label></li>
+                <li><input type="checkbox" id="goal_2"><label for="goal_2">Binomische Formeln zur Vereinfachung nutzen</label></li>
+                <li><input type="checkbox" id="goal_3"><label for="goal_3">Tangentengleichungen mit Punkt-Steigungsform aufstellen</label></li>
+                <li><input type="checkbox" id="goal_4"><label for="goal_4">Häufige Fehler bei der h-Methode vermeiden</label></li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>📋 TEIL 1: Die 4 Schritte der h-Methode (20 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>Die h-Methode - Systematischer Algorithmus</h3>
+                <p><strong>Ziel:</strong> Berechne f'(x₀) für eine Funktion f an der Stelle x₀</p>
+                
+                <h4>✓ Schritt 1: Differenzenquotient aufstellen</h4>
+                <p>[f(x₀+h) - f(x₀)] / h</p>
+                
+                <h4>✓ Schritt 2: Terme einsetzen und berechnen</h4>
+                <p>Setze x₀ in die Funktionsgleichung ein</p>
+                
+                <h4>✓ Schritt 3: Vereinfachen und h ausklammern</h4>
+                <p>Ausmultiplizieren, Zusammenfassen, h im Zähler ausklammern, dann kürzen</p>
+                
+                <h4>✓ Schritt 4: Grenzübergang h → 0</h4>
+                <p>Nach dem Kürzen: setze h = 0</p>
+            </div>
+            
+            <h3>Beispiel 1: f(x) = x² bei x₀ = 3</h3>
+            
+            <div class="example-box">
+                <p><strong>Gesucht:</strong> f'(3) für f(x) = x²</p>
+                
+                <h4>Schritt 1: Differenzenquotient</h4>
+                <div class="formula-box">
+                    <p>[f(3+h) - f(3)] / h</p>
+                </div>
+                
+                <h4>Schritt 2: Einsetzen</h4>
+                <div class="formula-box">
+                    <p>f(3) = 3² = 9</p>
+                    <p>f(3+h) = (3+h)²</p>
+                    <p>= [(3+h)² - 9] / h</p>
+                </div>
+                
+                <h4>Schritt 3: Ausmultiplizieren (Binomische Formel!)</h4>
+                <div class="formula-box">
+                    <p>(3+h)² = 9 + 6h + h² (erste binomische Formel)</p>
+                    <p>= [9 + 6h + h² - 9] / h</p>
+                    <p>= [6h + h²] / h</p>
+                    <p>= h(6 + h) / h</p>
+                    <p>= 6 + h (h gekürzt!)</p>
+                </div>
+                
+                <h4>Schritt 4: Grenzübergang h → 0</h4>
+                <div class="formula-box">
+                    <p>lim[h→0] (6 + h) = 6 + 0 = 6</p>
+                    <p><strong>✅ f'(3) = 6</strong></p>
+                </div>
+                
+                <p><strong>Interpretation:</strong> Die Tangente an f(x)=x² im Punkt (3,9) hat die Steigung 6.</p>
+            </div>
+            
+            <h3>Beispiel 2: f(x) = x² bei x₀ = -2</h3>
+            
+            <div class="example-box">
+                <p><strong>Gesucht:</strong> f'(-2) für f(x) = x²</p>
+                <p><strong>Vorsicht:</strong> Negative Zahlen - Vorzeichen beachten!</p>
+                
+                <details>
+                    <summary>💡 Lösung Schritt für Schritt zeigen</summary>
+                    
+                    <h4>Schritt 1 & 2:</h4>
+                    <div class="formula-box">
+                        <p>[(-2+h)² - 4] / h</p>
+                    </div>
+                    
+                    <h4>Schritt 3:</h4>
+                    <div class="formula-box">
+                        <p>(-2+h)² = (-2)² + 2·(-2)·h + h²</p>
+                        <p>= 4 - 4h + h²</p>
+                        <p>= [4 - 4h + h² - 4] / h</p>
+                        <p>= [-4h + h²] / h</p>
+                        <p>= h(-4 + h) / h</p>
+                        <p>= -4 + h</p>
+                    </div>
+                    
+                    <h4>Schritt 4:</h4>
+                    <div class="formula-box">
+                        <p><strong>✅ f'(-2) = -4</strong></p>
+                    </div>
+                    
+                    <p><strong>Beobachtung:</strong> Bei x=-2 ist die Steigung negativ! Der Graph fällt links vom Scheitelpunkt.</p>
+                </details>
+            </div>
+
+            <h3>Beispiel 3: f(x) = x² bei x₀ = 0</h3>
+            
+            <div class="example-box">
+                <p><strong>Besonderheit:</strong> Ableitung im Scheitelpunkt!</p>
+                
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <div class="formula-box">
+                        <p>[(0+h)² - 0] / h = h² / h = h</p>
+                        <p><strong>✅ f'(0) = 0</strong></p>
+                    </div>
+                    <p><strong>Interpretation:</strong> Im Scheitelpunkt ist die Tangente horizontal!</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📐 TEIL 2: Binomische Formeln (Wiederholung, 10 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>Die 3 binomischen Formeln - Essentiell für die h-Methode!</h3>
+                <p><strong>1. Formel:</strong> (a + b)² = a² + 2ab + b²</p>
+                <p><strong>2. Formel:</strong> (a - b)² = a² - 2ab + b²</p>
+                <p><strong>3. Formel:</strong> (a + b)(a - b) = a² - b²</p>
+            </div>
+            
+            <h3>Anwendung: (x+h)² ausmultiplizieren</h3>
+            <div class="example-box">
+                <p><strong>Allgemein:</strong> (x+h)² = x² + 2xh + h²</p>
+                
+                <p><strong>Konkrete Beispiele:</strong></p>
+                <table>
+                    <tr><th>Term</th><th>Ausmultipliziert</th><th>a</th><th>b</th></tr>
+                    <tr><td>(2+h)²</td><td>4 + 4h + h²</td><td>2</td><td>h</td></tr>
+                    <tr><td>(5+h)²</td><td>25 + 10h + h²</td><td>5</td><td>h</td></tr>
+                    <tr><td>(-3+h)²</td><td>9 - 6h + h²</td><td>-3</td><td>h</td></tr>
+                    <tr><td>(1+h)²</td><td>1 + 2h + h²</td><td>1</td><td>h</td></tr>
+                </table>
+                
+                <p><strong>Merkregel:</strong> Quadrat des ersten + 2·erstes·zweites + Quadrat des zweiten</p>
+            </div>
+            
+            <h3>Für höhere Potenzen: (x+h)³</h3>
+            <div class="example-box">
+                <p><strong>Binomischer Lehrsatz:</strong></p>
+                <p>(x+h)³ = x³ + 3x²h + 3xh² + h³</p>
+                
+                <p><strong>Beispiel:</strong> (2+h)³ = 8 + 12h + 6h² + h³</p>
+                
+                <p><em>Tipp: Diese Formel kommt in Stunde 4 noch wichtiger!</em></p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>🎯 TEIL 3: Übungsaufgaben (15 Min.)</h2>
+            
+            <div class="example-box">
+                <h4>Aufgabe 1: f(x) = x² bei x₀ = 5</h4>
+                <p>Berechne f'(5) mit der h-Methode.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <div class="formula-box">
+                        <p>[(5+h)² - 25] / h</p>
+                        <p>= [25 + 10h + h² - 25] / h</p>
+                        <p>= [10h + h²] / h = h(10 + h) / h = 10 + h</p>
+                        <p><strong>✅ f'(5) = 10</strong></p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="example-box">
+                <h4>Aufgabe 2: f(x) = x³ bei x₀ = 2</h4>
+                <p>Berechne f'(2) mit der h-Methode.</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <div class="formula-box">
+                        <p>[(2+h)³ - 8] / h</p>
+                        <p>= [8 + 12h + 6h² + h³ - 8] / h</p>
+                        <p>= [12h + 6h² + h³] / h</p>
+                        <p>= h(12 + 6h + h²) / h</p>
+                        <p>= 12 + 6h + h²</p>
+                        <p>Für h→0: <strong>✅ f'(2) = 12</strong></p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="example-box">
+                <h4>Aufgabe 3: f(x) = 2x + 5 bei x₀ = 3</h4>
+                <p>Was ist die Ableitung einer linearen Funktion?</p>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <div class="formula-box">
+                        <p>[2(3+h) + 5 - (6+5)] / h</p>
+                        <p>= [6 + 2h + 5 - 11] / h</p>
+                        <p>= 2h / h = 2</p>
+                        <p><strong>✅ f'(3) = 2</strong></p>
+                    </div>
+                    <p><strong>Wichtig:</strong> Lineare Funktionen haben konstante Steigung!</p>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 4: f(x) = x² bei x₀ = 1</h4>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p><strong>✅ f'(1) = 2</strong></p>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>Aufgabe 5: f(x) = x² bei x₀ = 10</h4>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p><strong>✅ f'(10) = 20</strong></p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>📏 TEIL 4: Tangentengleichungen (8 Min.)</h2>
+            
+            <div class="formula-box">
+                <h3>Tangentengleichung aufstellen</h3>
+                <p><strong>Punkt-Steigungs-Form:</strong></p>
+                <p>t(x) = f'(x₀) · (x - x₀) + f(x₀)</p>
+                
+                <p><strong>Was brauchen wir?</strong></p>
+                <p>1. Berührpunkt: (x₀, f(x₀))</p>
+                <p>2. Steigung: f'(x₀) (mit h-Methode berechnet)</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>Beispiel: Tangente an f(x) = x² im Punkt (3, 9)</h4>
+                <p><strong>Gegeben:</strong> f(x) = x², Punkt P(3, 9)</p>
+                <p><strong>Aus vorher wissen wir:</strong> f'(3) = 6</p>
+                
+                <div class="formula-box">
+                    <p>t(x) = 6 · (x - 3) + 9</p>
+                    <p>t(x) = 6x - 18 + 9</p>
+                    <p><strong>✅ t(x) = 6x - 9</strong></p>
+                </div>
+                
+                <p><strong>Probe:</strong> t(3) = 18 - 9 = 9 ✓ (Tangente geht durch P!)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Übung: Tangente an f(x) = x² im Punkt (2, 4)</h4>
+                <details>
+                    <summary>💡 Lösung</summary>
+                    <p>f'(2) = 4 (mit h-Methode)</p>
+                    <p>t(x) = 4(x-2) + 4 = 4x - 8 + 4</p>
+                    <p><strong>✅ t(x) = 4x - 4</strong></p>
+                </details>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>⚠️ TEIL 5: Häufige Fehler vermeiden! (5 Min.)</h2>
+            
+            <div class="example-box" style="background: #FEE2E2; border-color: var(--error);">
+                <h4>❌ Fehler 1: Zu früh h = 0 setzen</h4>
+                <p><strong>Falsch:</strong> [f(x₀+0) - f(x₀)] / 0 = 0/0 ❌</p>
+                <p><strong>Richtig:</strong> Erst vereinfachen, h ausklammern, kürzen, DANN h → 0 ✓</p>
+            </div>
+            
+            <div class="example-box" style="background: #FEE2E2; border-color: var(--error);">
+                <h4>❌ Fehler 2: Nicht vollständig ausklammern</h4>
+                <p><strong>Falsch:</strong> [6h + h²] / h = 6 + h² ❌</p>
+                <p><strong>Richtig:</strong> [6h + h²] / h = h(6 + h) / h = 6 + h ✓</p>
+            </div>
+            
+            <div class="example-box" style="background: #FEE2E2; border-color: var(--error);">
+                <h4>❌ Fehler 3: Binomische Formel falsch</h4>
+                <p><strong>Falsch:</strong> (3+h)² = 9 + h² ❌</p>
+                <p><strong>Richtig:</strong> (3+h)² = 9 + 6h + h² ✓</p>
+                <p><em>Den mittleren Term nicht vergessen!</em></p>
+            </div>
+
+            <div class="example-box" style="background: #FEE2E2; border-color: var(--error);">
+                <h4>❌ Fehler 4: Vorzeichen bei negativen x₀</h4>
+                <p><strong>Beispiel:</strong> (-2+h)² = ?</p>
+                <p><strong>Falsch:</strong> 4 + 4h + h² ❌</p>
+                <p><strong>Richtig:</strong> 4 - 4h + h² ✓ (Minus wegen 2·(-2)·h)</p>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2>🎮 ABSCHLUSS-QUIZ</h2>
+            <p>Teste dein Wissen! <span id="quiz-progress"></span></p>
+            
+            <div class="quiz-card" data-question="1">
+                <p><strong>Frage 1:</strong> Wie viele Schritte hat die h-Methode?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">3</button>
+                    <button class="quiz-option" data-correct="true">4</button>
+                    <button class="quiz-option" data-correct="false">5</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="2">
+                <p><strong>Frage 2:</strong> (x+h)² = ?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">x² + h²</button>
+                    <button class="quiz-option" data-correct="true">x² + 2xh + h²</button>
+                    <button class="quiz-option" data-correct="false">x² + xh + h²</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="3">
+                <p><strong>Frage 3:</strong> f(x) = x², f'(4) = ?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">4</button>
+                    <button class="quiz-option" data-correct="false">16</button>
+                    <button class="quiz-option" data-correct="true">8</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+            
+            <div class="quiz-card" data-question="4">
+                <p><strong>Frage 4:</strong> Wann setzen wir h = 0?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">Am Anfang</button>
+                    <button class="quiz-option" data-correct="false">Nach dem Einsetzen</button>
+                    <button class="quiz-option" data-correct="true">Nach dem Kürzen</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+
+            <div class="quiz-card" data-question="5">
+                <p><strong>Frage 5:</strong> f(x) = x², f'(0) = ?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">0</button>
+                    <button class="quiz-option" data-correct="false">1</button>
+                    <button class="quiz-option" data-correct="false">Nicht definiert</button>
+                </div>
+                <div class="quiz-feedback hidden"></div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="stunde-2.html" class="btn btn-secondary">← Stunde 2</a>
+            <a href="../index.html" class="btn btn-secondary">Übersicht</a>
+            <a href="stunde-4.html" class="btn btn-primary" id="next-lesson-btn" style="opacity: 0.5; pointer-events: none;">
+                Weiter zu Stunde 4 → 🔒
+            </a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/user-system.js"></script>
+    <script src="../js/time-tracker.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        const quiz = new QuizManager(3);
+        setInterval(() => {
+            const stats = storage.getQuizStats(3);
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (stats.percentage >= 75 && nextBtn) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                nextBtn.innerHTML = 'Weiter zu Stunde 4 → ✅';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
